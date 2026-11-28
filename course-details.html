@@ -332,6 +332,16 @@
       {
         key: 'ch1',
         title: 'الفصل الأول: تطور تكنولوجيا المعلومات والتحول الاجتماعي',
+        resources: [
+          {
+            title: 'شامل على الوحدة الأولى',
+            videos: [{
+              title: 'امتحان شامل على الوحدة الأولى',
+              url: 'https://docs.google.com/forms/d/e/1FAIpQLSdLoBBEWBAJXVhy-sn5hUwjO4Az09hM4SwlBWmWimBET05fOg/viewform?usp=sharing&ouid=102848779594649896762',
+              external: true
+            }]
+          }
+        ],
         lectures: [
           buildLecture('الأولى', 'الأول', ['rW1SRAKBKm0', 'HPNh1mXIXXM', 'y__wU-V49PM', '3Gn0r_gqX-s', null]),
           buildLecture('الثانية', 'الثاني', ['EzH0DRH67Hs', 'bgjdgg0O7B0', 'i9eS5DGqZWw', 'S2qroCKDZQU', 'EdaQeXrx-20']),
@@ -342,6 +352,16 @@
       {
         key: 'ch2',
         title: 'الفصل الثاني: الأمن السيبراني',
+        resources: [
+          {
+            title: 'شامل على الوحدة الثانية',
+            videos: [{
+              title: 'امتحان شامل على الوحدة الثانية',
+              url: 'https://docs.google.com/forms/d/e/1FAIpQLSchcs4FVVkZWnS3Mg9T20KX0xpKI4_Kf_p4GRi3DfO_ZEL3Ag/viewform',
+              external: true
+            }]
+          }
+        ],
         lectures: [
           buildLecture('الخامسة', 'الخامس', ['8DSLXeA84FI', 'oRO7yt6Ld28', 'mu-OTloenJg', 'HMqT1KxnWUQ', null]),
           buildLecture('السادسة', 'السادس', ['KOVdt9nKMAE', 'KeqlXQPLLdo', 'p0H9Mhz356M', 'dtVsRl1QHyQ', 'yXVPfwCIRxs']),
@@ -351,6 +371,27 @@
       {
         key: 'ch3',
         title: 'الفصل الثالث: تصميم المواقع',
+        resources: [
+          {
+            title: 'مراجعة وشامل الفصل الثالث',
+            videos: [
+              {
+                title: 'فيديو مراجعة شاملة على الفصل الثالث',
+                url: 'https://youtu.be/jbWJd1IxTsI'
+              },
+              {
+                title: 'شامل على الوحدة الثالثة رقم 1 (سهل)',
+                url: 'https://docs.google.com/forms/d/e/1FAIpQLScG9L2WHXxNMOosrBERahjoqdH_h_G9QtWfUN52D5pEw3RHKQ/viewform',
+                external: true
+              },
+              {
+                title: 'شامل على الوحدة الثالثة رقم 2',
+                url: 'https://docs.google.com/forms/d/e/1FAIpQLSc8LTAZR5Nplqs7-xOHr0JZH7ce0v3gOEeRkm0KyJpZkwg9MQ/viewform',
+                external: true
+              }
+            ]
+          }
+        ],
         lectures: [
        buildLecture('الثامنة', 'الثامن', [
   'QsjgMs1Fhtc',
@@ -372,8 +413,7 @@ buildLecture('العاشرة', 'العاشر', [
   'uH6aa9pLOrA', // حل أسئلة كتاب المدرسة
   'b1GvdmwIgHc', // حل أسئلة كتاب التقييمات
   'umXWZUHTZL8', // حل أسئلة كتاب الاختبار
-  '7cWU7cl38l8', // حل الكويز
-  'jbWJd1IxTsI'  // مراجعة شاملة على الوحدة الثالثة
+  '7cWU7cl38l8' // حل الكويز
 ])
         ]
       },
@@ -420,6 +460,18 @@ const lectureNine = CHAPTERS
 lectureNine.videos.push({
   title: 'كويز المحاضرة التاسعة',
   url: 'https://forms.gle/RMddZoPKoWJB7CvR7',
+  external: true
+});
+
+// كويز 3.3: كويز الدرس الثالث في الفصل الثالث، في نهاية آخر محاضرة
+const lectureTen = CHAPTERS
+  .find((chapter) => chapter.key === 'ch3')
+  .lectures
+  .find((lecture) => lecture.title === 'المحاضرة العاشرة');
+
+lectureTen.videos.push({
+  title: 'كويز 3.3 - كويز الدرس الثالث في الفصل الثالث',
+  url: 'https://docs.google.com/forms/d/e/1FAIpQLScJvJcc6bU2e6vi5DiLeX4bLZTMxXqKlOHo100B-PkqGXv_yg/viewform?usp=header',
   external: true
 });
     /* أكواد فتح الفصول (30 كود لكل فصل) محفوظة كـ hash مش كأرقام: PBKDF2-SHA256، 100000 دورة، salt = galal-academy|<رقم الفصل> */
@@ -833,7 +885,16 @@ lectureNine.videos.push({
 
     function fillLectures(body, chapter, player) {
       body.replaceChildren();
-      chapter.lectures.forEach((lecture, i) => body.appendChild(makeLecture(lecture, i === 0, player)));
+
+      // المحاضرات أولاً
+      chapter.lectures.forEach((lecture, i) => {
+        body.appendChild(makeLecture(lecture, i === 0, player));
+      });
+
+      // الروابط الإضافية تظهر في نهاية الفصل داخل ليبول مستقل
+      (chapter.resources || []).forEach((resource) => {
+        body.appendChild(makeLecture(resource, false, player));
+      });
     }
 
     function makeChapter(chapter, open, player) {
