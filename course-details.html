@@ -421,8 +421,20 @@ buildLecture('العاشرة', 'العاشر', [
         key: 'ch4',
         title: 'الفصل الرابع: تطوير المواقع',
         lectures: [
-          buildLecture('الحادية عشرة', 'الحادي عشر', EMPTY),
-          buildLecture('الثانية عشرة', 'الثاني عشر', EMPTY),
+          buildLecture('الحادية عشرة', 'الحادي عشر', [
+            'qcUYk_GCaQE', // شرح المحاضرة 11
+            'iUZDE-giWBE',  // حل كتاب المدرسة 11
+            'aMDPQppiHBY',  // حل التقييم 11
+            'dFo9bx2t_0E',  // حل كتاب الاختبار 11
+            null            // فيديو حل الكويز يضاف لاحقاً
+          ]),
+          buildLecture('الثانية عشرة', 'الثاني عشر', [
+            'YS_vQQyM9M8',  // شرح المحاضرة 12
+            '21l9hA-b0Jg',  // حل كتاب المدرسة 12
+            'gdtK1oF9isc',  // حل كتاب التقييمات 12
+            '_6aEveWrHTU',  // حل كتاب الاختبار 12
+            null            // فيديو حل الكويز يضاف لاحقاً
+          ]),
           buildLecture('الثالثة عشرة', 'الثالث عشر', EMPTY),
           buildLecture('الرابعة عشرة', 'الرابع عشر', EMPTY)
         ]
@@ -474,6 +486,30 @@ lectureTen.videos.push({
   url: 'https://docs.google.com/forms/d/e/1FAIpQLScJvJcc6bU2e6vi5DiLeX4bLZTMxXqKlOHo100B-PkqGXv_yg/viewform?usp=header',
   external: true
 });
+    // كويز المحاضرة الحادية عشرة
+    const lectureEleven = CHAPTERS
+      .find((chapter) => chapter.key === 'ch4')
+      .lectures
+      .find((lecture) => lecture.title === 'المحاضرة الحادية عشرة');
+
+    lectureEleven.videos.push({
+      title: 'كويز المحاضرة الحادية عشرة',
+      url: 'https://docs.google.com/forms/d/e/1FAIpQLSeEVjOObozbwAIRV_ZE279MhE9arlRtitU2SA1Q9DymhGzjjQ/viewform',
+      external: true
+    });
+
+    // كويز المحاضرة الثانية عشرة
+    const lectureTwelve = CHAPTERS
+      .find((chapter) => chapter.key === 'ch4')
+      .lectures
+      .find((lecture) => lecture.title === 'المحاضرة الثانية عشرة');
+
+    lectureTwelve.videos.push({
+      title: 'كويز المحاضرة الثانية عشرة',
+      url: 'https://docs.google.com/forms/d/e/1FAIpQLScvivQKPGVZLkeOtYbj0RcKccdjRWSwaE8frB4EpJH49ALs3g/viewform',
+      external: true
+    });
+
     /* أكواد فتح الفصول (30 كود لكل فصل) محفوظة كـ hash مش كأرقام: PBKDF2-SHA256، 100000 دورة، salt = galal-academy|<رقم الفصل> */
     const CODE_HASH_ITERATIONS = 100000;
     const CHAPTER_CODE_HASHES = {
