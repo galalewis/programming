@@ -262,6 +262,7 @@
           <li><a href="course-details.html?course=foundation">كورس التأسيس</a></li>
           <li><a href="course-details.html?course=first-secondary-term1">أولى ثانوي</a></li>
           <li><a href="course-details.html?course=second-secondary-term1">ثانية ثانوي</a></li>
+          <li><a href="course-details.html?course=camp-2000-term1">معسكر الترم الأول – 2000 سؤال</a></li>
           <li><a href="courses.html">كورسات قادمة قريبًا</a></li>
         </ul>
       </div>
@@ -305,10 +306,16 @@
        - الكورسات اللي ليها فصول: غيّر القايمة دي حسب معرّفات الكورسات عندك
        - كل محاضرة فيها 5 فيديوهات بالترتيب: شرح، كتاب المدرسة، كتاب التقييمات، كتاب الاختبار، كويز
        - لينك فاضي (null) = الفيديو لسه مش جاهز، وبيظهر "قريباً"
-       - كل فصل (ch1..ch4) مقفول بكود فتح؛ الأكواد متخزنة كـ hash في CHAPTER_CODE_HASHES
+       - فصول ثانية ثانوي لها أكواد مستقلة، ومعسكر 2000 سؤال يستخدم مجموعة مشتركة من 50 كودًا
        - لما يجهز فيديو، حط معرّفه (الجزء اللي بعد youtu.be/) مكان null
        ===================================================== */
-    const COURSES_WITH_CHAPTERS = ['second-secondary-term1'];
+    const params = new URLSearchParams(window.location.search);
+    const courseId = params.get('course');
+
+    const COURSES_WITH_CHAPTERS = [
+      'second-secondary-term1',
+      'camp-2000-term1'
+    ];
 
     const youtube = (id) => (id ? `https://youtu.be/${id}` : null);
 
@@ -328,7 +335,114 @@
 
     const EMPTY = [null, null, null, null, null];
 
-    const CHAPTERS = [
+    // معسكر الألفين سؤال: كل الوحدات والشامل تستخدم مجموعة الأكواد الخمسين نفسها.
+    // كرّر صفوف videos داخل كل قسم لإضافة فيديو مستقل لكل درس.
+    const CAMP_CHAPTERS = [
+      {
+        key: 'camp2000',
+        title: 'الوحدة الأولى: تطور تكنولوجيا المعلومات والتحول الاجتماعي',
+        lectures: [
+          {
+            title: 'تحليل وإعادة شرح وملخص الوحدة الأولى',
+            videos: [{ title: 'فيديو تحليل وإعادة شرح وملخص الوحدة الأولى', url: null }]
+          },
+          {
+            title: 'حل أسئلة الوحدة الأولى كاملة – كل درس منفصل',
+            videos: [{ title: 'حل أسئلة الدرس الأول – الوحدة الأولى (كرّر الصف لباقي الدروس)', url: null }]
+          },
+          {
+            title: 'الحل الشامل على الوحدة الأولى',
+            videos: [{ title: 'فيديو الحل الشامل على الوحدة الأولى', url: null }]
+          },
+          {
+            title: 'امتحان شامل على الوحدة الأولى',
+            videos: [{ title: 'دخول امتحان الوحدة الأولى – Google Forms', url: null, external: true }]
+          }
+        ]
+      },
+      {
+        key: 'camp2000',
+        title: 'الوحدة الثانية',
+        lectures: [
+          {
+            title: 'تحليل وإعادة شرح وملخص الوحدة الثانية',
+            videos: [{ title: 'فيديو تحليل وإعادة شرح وملخص الوحدة الثانية', url: null }]
+          },
+          {
+            title: 'حل أسئلة الوحدة الثانية كاملة – كل درس منفصل',
+            videos: [{ title: 'حل أسئلة الدرس الأول – الوحدة الثانية (كرّر الصف لباقي الدروس)', url: null }]
+          },
+          {
+            title: 'الحل الشامل على الوحدة الثانية',
+            videos: [{ title: 'فيديو الحل الشامل على الوحدة الثانية', url: null }]
+          },
+          {
+            title: 'امتحان شامل على الوحدة الثانية',
+            videos: [{ title: 'دخول امتحان الوحدة الثانية – Google Forms', url: null, external: true }]
+          }
+        ]
+      },
+      {
+        key: 'camp2000',
+        title: 'الوحدة الثالثة',
+        lectures: [
+          {
+            title: 'تحليل وإعادة شرح وملخص الوحدة الثالثة',
+            videos: [{ title: 'فيديو تحليل وإعادة شرح وملخص الوحدة الثالثة', url: null }]
+          },
+          {
+            title: 'حل أسئلة الوحدة الثالثة كاملة – كل درس منفصل',
+            videos: [{ title: 'حل أسئلة الدرس الأول – الوحدة الثالثة (كرّر الصف لباقي الدروس)', url: null }]
+          },
+          {
+            title: 'الحل الشامل على الوحدة الثالثة',
+            videos: [{ title: 'فيديو الحل الشامل على الوحدة الثالثة', url: null }]
+          },
+          {
+            title: 'امتحان شامل على الوحدة الثالثة',
+            videos: [{ title: 'دخول امتحان الوحدة الثالثة – Google Forms', url: null, external: true }]
+          }
+        ]
+      },
+      {
+        key: 'camp2000',
+        title: 'الوحدة الرابعة',
+        lectures: [
+          {
+            title: 'تحليل وإعادة شرح وملخص الوحدة الرابعة',
+            videos: [{ title: 'فيديو تحليل وإعادة شرح وملخص الوحدة الرابعة', url: null }]
+          },
+          {
+            title: 'حل أسئلة الوحدة الرابعة كاملة – كل درس منفصل',
+            videos: [{ title: 'حل أسئلة الدرس الأول – الوحدة الرابعة (كرّر الصف لباقي الدروس)', url: null }]
+          },
+          {
+            title: 'الحل الشامل على الوحدة الرابعة',
+            videos: [{ title: 'فيديو الحل الشامل على الوحدة الرابعة', url: null }]
+          },
+          {
+            title: 'امتحان شامل على الوحدة الرابعة',
+            videos: [{ title: 'دخول امتحان الوحدة الرابعة – Google Forms', url: null, external: true }]
+          }
+        ]
+      },
+      {
+        key: 'camp2000',
+        title: 'شامل المعسكر',
+        lectures: [
+          {
+            title: 'فيديو شامل الـ 100 سؤال',
+            videos: [{ title: 'مشاهدة فيديو شامل الـ 100 سؤال', url: null }]
+          },
+          {
+            title: 'امتحان شامل المعسكر',
+            videos: [{ title: 'دخول امتحان شامل المعسكر – Google Forms', url: null, external: true }]
+          }
+        ]
+      }
+    ];
+
+    const CHAPTERS = courseId === 'camp-2000-term1' ? CAMP_CHAPTERS : [
       {
         key: 'ch1',
         title: 'الفصل الأول: تطور تكنولوجيا المعلومات والتحول الاجتماعي',
@@ -461,6 +575,7 @@ buildLecture('العاشرة', 'العاشر', [
       }
     ];
 
+    if (courseId === 'second-secondary-term1') {
     // إضافة كويز المحاضرة الثامنة في نهاية محتواها دون تغيير بيانات المحاضرات الأخرى
     const lectureEight = CHAPTERS
       .find((chapter) => chapter.key === 'ch3')
@@ -517,10 +632,63 @@ lectureTen.videos.push({
       url: 'https://docs.google.com/forms/d/e/1FAIpQLScvivQKPGVZLkeOtYbj0RcKccdjRWSwaE8frB4EpJH49ALs3g/viewform',
       external: true
     });
+    }
 
     /* أكواد فتح الفصول (30 كود لكل فصل) محفوظة كـ hash مش كأرقام: PBKDF2-SHA256، 100000 دورة، salt = galal-academy|<رقم الفصل> */
     const CODE_HASH_ITERATIONS = 100000;
     const CHAPTER_CODE_HASHES = {
+      camp2000: [
+        '06e8e1b0f62ed0202b1dece0263db89cb53e763b207ef2939f499b2f9f85342f',
+        'cb594884cd404ca5e3e0fe37c1072ebd82a3050947780125402044adfd867cf9',
+        '68c0e000e06b709a206ab670fabcc4eba2613ffe985480dc0c33bd5791f496b7',
+        '14d0eeb2f4a86e7764c6d8fc18242bbc70f3b399e6e293d102388a6f623e3d26',
+        '297cb2004219ab52090c2e4916bde610c8a6c75bf492c459ef570e964bb18934',
+        '642ace2d6eece2cbfe00af391abd57754b4c1d10e611933d4858557664c87dbb',
+        'fe25a8d1351602825369487720ca666d572854bdaeae7bba16159fdc9e6d1b85',
+        '44bca8ff5e71d70f4e5991eb5509159f9b96b695bf2cca9797a6b65de6e5699e',
+        '55334b238c25c32d7b436181dcb781a664b778ac2393b230c8a8ee33947b91ba',
+        '31bcc3827e6f0f17d0699f35e6ade1575a5c81c4d70323af92ba2d6d3a8af260',
+        '46420ab7b76a7ec6f61a09a98b4099c86071eac1e13277b41645f72ddf738252',
+        '9ad453585f021e1917678da731961ebe725488a23c91c85a910a46dbe55219af',
+        '4b9c450fcf3b9d87f995cf186fda4e5936e9a5e96e25606e87cce146e7fccec8',
+        'a9fb0e6d16285605d197d3153b5b1ac801a5a5e5b660375f1d55635bb95182fa',
+        '00b746fc7cc2caff3116492c5db5303fae1df90b577264e91f56529b656c043a',
+        '54047e3f34c0120231d98834c4bf8ee172a85a92941a3ada553c79a9af49a905',
+        '41f170ebb20af0fb33feb9a0869517af5f2d904567fc4693a2ca9f7917f7b7d1',
+        '83c92c64f94faa0e42916a8f775955bbe2429a0b9b8a39854083a0a8131ad4d7',
+        'be869e230715083f76518d8d88fd3c0087c4c6ec8a35c15221a96536977baba6',
+        '0a229c5e0a72e0c1ae2742d2e6cc201e723f25a1f8dfc53e1055d8136afffc53',
+        'c38048e44d728434d4541a8a0430bb8765f44b5bd7afa237d991de1d447a02ba',
+        'a9921d4a7efef7a0d3f73a0a8238c5f868bf047c813c57da9ab54c3e7f74f2c1',
+        'ca88cdf3c162a6cbe5f4f482f7e44e1deed0179504ad60aa9405c204d097b63d',
+        '6c49833d5fefa63ea962c513d038073a68ed5ca24df6e721333387cec60f8795',
+        '26181adfc8e99cc248e911eb99296fb877fe21bb8e820e60ab5819fa88b36eaf',
+        'c75d508f9d78a174d740638349d262c918127f4a881baaad91576f5755c92721',
+        '86f8b9a21dd922c3b14e49920d5b4e84ffa068af3d2ed7317c0640cfa4f1f7f0',
+        '40dabef282c8b345a8ed87cb6ed55a7f2fb52078f7a4cce55f916ffe63649955',
+        '95f0a8361c2b6a515d56c3f0abd6cef08fc6c3df4455c0404b234cf761ba641e',
+        'fa0e36f90abbac9851effb25f2b2988e5114226d609a8122f6f1a021ba183b75',
+        'ea632ea5736c863675f7bc626b3a92d8e19f801eb4fcdd47bf4bd7cc89ddcf09',
+        'eb21f506e7cf84c8b603a88bf7a1cdbbf47f0871edb009d70df95e29220c7168',
+        '53e5f6b259d039252921de09ee9559293ed0d91a4234f3d20fed2e69c95b6d3a',
+        '6c779774cbe49d484e745d57d34bfacf53ea388c5584330a870b83180df16976',
+        '17db63f2ebb4ad31fe0808384afd1ce1f33311bc77fdf474f7015f6c8e14564a',
+        'aaba1c0434feb396ac9dbe9cf3cfcb8e4f136f6c24a31467aac478c6b7f934a5',
+        'c25ee2c6dd89ada04a4d7b3418b853385b88ffbc0f69ca4c7bf9a8552e079081',
+        '67b49eff88bac622b2603f537a358501292d4896c79678eb25a5f46fa16fd036',
+        '81c37d5deadceff11a2527957a1260040dc03710642f5ba39fa40ae917ff0263',
+        '8d9fdd71ab6c4468f94abc149c928858af97967f6f9bdf470f075dd6bc37c1ce',
+        'd0991e4fa2d224a3fc221aa03af486d74eeb7af4e0af1c0d62b1c479885d30cc',
+        '9ca072885bf2747a0db2355ddd54c2fa373349e4ea656c747a897fdce561eb36',
+        'dd0c1651ce15ce03ba4043c8701230e2536a66d26a9e98e662230bb0eb5915d9',
+        'a50c6e6be3ee82a3f9487769c49dc56e3fc69ab9640269780e7adcb4de05acaf',
+        'e10c388db854a6919b39a2389873fb67c6aa49cf7a18707684b4c101bbe10dd0',
+        'ea4bac916bd54b05782a379481235434296f8d1a5fdafb60e43f9a2f3e6ae231',
+        '1b8d7766fa85ec280497a1c0c23ce6a3275279760ab6b63e1e3c4a7586d9f8a8',
+        '5130601dece85318c6652c13ef54b8169b39c676d56a302232ccc84b7515684d',
+        'a39b7b748d317d00b54a461e72fdec7372c4c068ce7746ebadc6c1dc8fb0bf19',
+        '3608c8f8c2dd7e52eafacc3baf22d57eb7d5b3c375227ccfdb7f671522115a58',
+      ],
       ch1: [
         '0a6296b5ed030f5ac6fa6e88667ec28903ada8ac3a1779dbbf3f065e6c07cff2',
         'cbdc0a609cbf089ce030d37a61203ab19f89f80582fdb76ae4173180776aa78b',
@@ -907,6 +1075,8 @@ lectureTen.videos.push({
           if (chapterHashes(chapter).includes(hash)) {
             try { localStorage.setItem(unlockStorageKey(chapter), hash); } catch (e) { /* التخزين مش متاح */ }
             onUnlock();
+            // لو أكثر من لابل يستخدم نفس مفتاح الأكواد، افتحهم كلهم فورًا دون إعادة تحميل الصفحة.
+            window.dispatchEvent(new CustomEvent('ga-chapter-unlocked', { detail: { key: chapter.key } }));
             return;
           }
           failedAttempts += 1;
@@ -949,11 +1119,20 @@ lectureTen.videos.push({
       details.appendChild(summary);
 
       const body = el('div', 'chapter__body');
+      const unlockThisChapter = () => {
+        if (!body.querySelector('.lock-box')) return;
+        const badge = summary.querySelector('.chapter__soon');
+        if (badge) badge.textContent = 'مفتوح ✓';
+        fillLectures(body, chapter, player);
+      };
+
+      // يستجيب كل لابل يحمل نفس المفتاح لعملية الفتح الواحدة.
+      window.addEventListener('ga-chapter-unlocked', (event) => {
+        if (event.detail && event.detail.key === chapter.key) unlockThisChapter();
+      });
+
       if (locked) {
-        body.appendChild(makeLockBox(chapter, () => {
-          summary.querySelector('.chapter__soon').textContent = 'مفتوح ✓';
-          fillLectures(body, chapter, player);
-        }));
+        body.appendChild(makeLockBox(chapter, unlockThisChapter));
       } else {
         fillLectures(body, chapter, player);
       }
@@ -971,8 +1150,6 @@ lectureTen.videos.push({
     }
 
     /* ===== عرض بيانات الكورس ===== */
-    const params = new URLSearchParams(window.location.search);
-    const courseId = params.get('course');
     const course = courseId ? getCourseById(courseId) : null;
 
     const loadingEl = document.getElementById('courseLoading');
