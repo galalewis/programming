@@ -1,7 +1,8 @@
+
+
 // ============================================
 // GALAL ACADEMY — COURSES DATA
 // لإضافة كورس جديد: انسخ Object كامل وعدّل بياناته
-// لإضافة حصة/فيديو/ملف جديد: أضفه جوه sections الخاصة بالكورس
 // ============================================
 
 export const courses = [
@@ -12,7 +13,7 @@ export const courses = [
     subtitleAr: "أولى خطوة في عالم البرمجة، بأسلوب مبسّط ومنظم",
     price: 5000,
     currency: "EGP",
-    status: "active", // "active" | "coming-soon"
+    status: "active",
     grade: "تأسيسي",
     image: "assets/images/courses/course-foundation.jpg",
     description: "محتوي مخصص لاول العام فقط (انتهي)",
@@ -37,10 +38,22 @@ export const courses = [
         titleAr: `امتحان الحصة ${i + 1}`,
         data: "EXAM_DATA_HERE",
       },
-      videoExplain: { titleAr: "فيديو الشرح", url: "YOUTUBE_LINK_HERE" },
-      videoSolve: { titleAr: "فيديو الحل", url: "YOUTUBE_LINK_HERE" },
-      fileExplain: { titleAr: "ملف الشرح", url: "DRIVE_LINK_HERE" },
-      fileSolve: { titleAr: "ملف الحل", url: "DRIVE_LINK_HERE" },
+      videoExplain: {
+        titleAr: "فيديو الشرح",
+        url: "YOUTUBE_LINK_HERE",
+      },
+      videoSolve: {
+        titleAr: "فيديو الحل",
+        url: "YOUTUBE_LINK_HERE",
+      },
+      fileExplain: {
+        titleAr: "ملف الشرح",
+        url: "DRIVE_LINK_HERE",
+      },
+      fileSolve: {
+        titleAr: "ملف الحل",
+        url: "DRIVE_LINK_HERE",
+      },
     })),
   },
 
@@ -125,7 +138,27 @@ export const courses = [
     ],
   },
 
-  // ============ COURSE 03 — ثانية ثانوي - الترم الأول ============
+  // ============ COURSE 03 — معسكر الترم الأول ============
+  {
+    id: "camp-2000-term1",
+    titleAr: "معسكر الترم الأول – معسكر الـ 2000 سؤال",
+    subtitleAr: "الأربع وحدات كاملة من منهج الترم الأول مع حل أكثر من 2000 سؤال",
+    price: 250,
+    currency: "EGP",
+    status: "active",
+    grade: "أولى ثانوي",
+    image: "assets/images/courses/camp-2000-term1.webp",
+
+    description:
+      "معسكر تدريبي شامل على الوحدات الأربع لمنهج الترم الأول، يتضمن إعادة شرح وتحليل وملخص كل وحدة، وحل أسئلة كل درس بشكل منفصل، وحل شامل وامتحان لكل وحدة، بالإضافة إلى فيديو شامل الـ 100 سؤال وامتحان ختامي للمعسكر.",
+
+    stats: {
+      unitsCount: 4,
+      questionsCount: 2000,
+    },
+  },
+
+  // ============ COURSE 04 — ثانية ثانوي - الترم الأول ============
   {
     id: "second-secondary-term1",
     titleAr: "كورس ثانية ثانوي - الترم الأول",
@@ -229,7 +262,14 @@ export const comingSoonCourses = [
   {
     id: "frontend-development",
     titleAr: "Front-End Development",
-    includes: ["HTML", "CSS", "JavaScript", "Responsive Design", "Web Design", "Projects"],
+    includes: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Responsive Design",
+      "Web Design",
+      "Projects",
+    ],
   },
 ];
 
