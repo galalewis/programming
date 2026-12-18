@@ -1047,6 +1047,27 @@ lectureTen.videos.push({
     function fillLectures(body, chapter, player) {
       body.replaceChildren();
 
+      // خطة المعسكر: تظهر داخل لابل المعسكر بعد فتحه بالكود
+      if (courseId === 'camp-2000-term1' && chapter.key === 'camp2000') {
+        const plan = el('details', 'lecture');
+        plan.open = true;
+        plan.appendChild(makeSummary('lecture__title', '📋 خطة المعسكر', 'تابع إنجازك'));
+        const links = el('div', 'lecture__body');
+        [
+          ['خطة المعسكر – طلاب السنتر (19 ديسمبر)', 'camp-plan.html'],
+          ['خطة المعسكر – طلاب الأونلاين (2 يناير)', 'camp-plan-online.html']
+        ].forEach(([title, href]) => {
+          const link = el('a', 'btn btn--primary', title);
+          link.href = href;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.style.cssText = 'display:block;text-align:center;padding:14px;background:linear-gradient(135deg,#142640,#203b60);color:#ffd17a;border:1px solid #d4af37;border-radius:10px;white-space:normal;';
+          links.appendChild(link);
+        });
+        plan.appendChild(links);
+        body.appendChild(plan);
+      }
+
       // المحاضرات أولاً
       chapter.lectures.forEach((lecture, i) => {
         body.appendChild(makeLecture(lecture, i === 0, player));
